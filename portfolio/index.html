@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASEEM GUPTA — Marketing Generalist & Visual Content Producer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET
+    ========================================================================= */
+    :root {
+      --bg-obsidian: #09090B;
+      --bg-charcoal: #121215;
+      --bg-elevated: #18181C;
+      --border-hairline: #222227;
+      --border-strong: #34343D;
+      --text-bone: #F5F5F4;
+      --text-ash: #9CA3AF;
+      --text-muted: #6B7280;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-obsidian);
+      color: var(--text-bone);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-bone);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Custom Minimal Dark Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-obsidian);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A32;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52525E;
+    }
+
+    /* Subtle Cinematic Film-Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 48px;
+      }
+    }
+
+    /* =========================================================================
+       SCROLL-AWARE STICKY HEADER
+    ========================================================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background-color: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: transform 0.4s var(--ease-cinematic);
+    }
+
+    .site-header.nav-hidden {
+      transform: translateY(-100%);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .header-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      color: var(--text-bone);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-logo span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .header-logo span {
+        display: inline;
+      }
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-menu::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .nav-menu {
+        gap: 28px;
+      }
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      position: relative;
+      padding: 6px 0;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background-color: var(--text-bone);
+      transition: width 0.3s var(--ease-cinematic);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-bone);
+    }
+
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* =========================================================================
+       PINNED VERTICAL RAIL SOCIALS (DESKTOP)
+    ========================================================================= */
+    .pinned-rail {
+      display: none;
+    }
+
+    @media (min-width: 1280px) {
+      .pinned-rail {
+        position: fixed;
+        right: 20px;
+        bottom: 36px;
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .pinned-rail a {
+        writing-mode: vertical-rl;
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.18em;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        transition: color 0.25s ease, transform 0.25s ease;
+      }
+
+      .pinned-rail a:hover {
+        color: var(--text-bone);
+        transform: translateY(-2px);
+      }
+
+      .pinned-rail::after {
+        content: "";
+        width: 1px;
+        height: 48px;
+        background-color: var(--border-strong);
+      }
+    }
+
+    /* =========================================================================
+       MONUMENTAL HERO SECTION
+    ========================================================================= */
+    .hero-section {
+      padding: 112px 0 72px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .hero-section {
+        padding: 140px 0 96px;
+      }
+    }
+
+    .hero-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+      margin-bottom: 16px;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--text-bone);
+      display: inline-block;
+      animation: pulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .hero-display {
+      font-family: var(--font-display);
+      font-size: clamp(4.4rem, 15.5vw, 14.5rem);
+      line-height: 0.86;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+      margin-bottom: 32px;
+    }
+
+    .hero-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: end;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 32px;
+    }
+
+    @media (min-width: 960px) {
+      .hero-bottom-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 64px;
+      }
+    }
+
+    .hero-lead {
+      font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--text-bone);
+      max-width: 56ch;
+    }
+
+    .hero-lead strong {
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      border: 1px solid var(--text-bone);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-mono.solid {
+      background-color: var(--text-bone);
+      color: var(--bg-obsidian);
+      font-weight: 500;
+    }
+
+    .btn-mono.solid:hover {
+      background-color: transparent;
+      color: var(--text-bone);
+    }
+
+    .btn-mono.outline {
+      border-color: var(--border-strong);
+      color: var(--text-ash);
+    }
+
+    .btn-mono.outline:hover {
+      border-color: var(--text-bone);
+      color: var(--text-bone);
+    }
+
+    /* Editorial Visual Plate (Grayscale-to-Color Hover) */
+    .visual-plate {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-charcoal);
+      position: relative;
+      overflow: hidden;
+      group: true;
+    }
+
+    .plate-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: #0E0E11;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: grayscale(100%) contrast(1.08);
+      transition: filter 0.65s var(--ease-cinematic), transform 0.65s var(--ease-cinematic);
+    }
+
+    .visual-plate:hover .plate-media {
+      filter: grayscale(0%) contrast(1);
+    }
+
+    /* Subtle darkroom architectural grid inside empty media slots */
+    .slot-canvas {
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      position: relative;
+    }
+
+    .slot-canvas::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .slot-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+      z-index: 2;
+    }
+
+    .slot-center-prompt {
+      text-align: center;
+      z-index: 2;
+      padding: 0 12px;
+    }
+
+    .slot-center-prompt span {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      letter-spacing: 0.06em;
+      color: var(--text-bone);
+    }
+
+    .slot-center-prompt small {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .plate-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+      background-color: var(--bg-obsidian);
+    }
+
+    /* =========================================================================
+       SHARED SECTION ARCHITECTURE
+    ========================================================================= */
+    .section-block {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .section-block {
+        padding: 120px 0;
+      }
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+    }
+
+    /* =========================================================================
+       ABOUT & STORYTELLING SPREAD (ASYMMETRIC EDITORIAL)
+    ========================================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      margin-top: 48px;
+    }
+
+    @media (min-width: 960px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 72px;
+        align-items: start;
+      }
+    }
+
+    .about-narrative {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .about-narrative p {
+      font-size: 1.02rem;
+      font-weight: 300;
+      color: var(--text-ash);
+      line-height: 1.75;
+    }
+
+    .about-narrative p strong {
+      color: var(--text-bone);
+      font-weight: 500;
+    }
+
+    .pull-quote {
+      margin: 16px 0;
+      padding: 28px 0;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      color: var(--text-bone);
+    }
+
+    .about-frames-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .about-sub-plates {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 600px) {
+      .about-sub-plates {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .plate-media.square {
+      aspect-ratio: 4 / 4;
+    }
+
+    /* =========================================================================
+       EXPERTISE (ARCHITECTURAL 2-COLUMN GRID)
+    ========================================================================= */
+    .expertise-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media (min-width: 960px) {
+      .expertise-layout {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 64px;
+        align-items: start;
+      }
+    }
+
+    .expertise-intro {
+      margin-top: 20px;
+      font-size: 0.98rem;
+      color: var(--text-ash);
+      font-weight: 300;
+      max-width: 38ch;
+      line-height: 1.7;
+    }
+
+    .capabilities-matrix {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--border-hairline);
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 640px) {
+      .capabilities-matrix {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cap-item {
+      padding: 28px 24px;
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-obsidian);
+      transition: background-color 0.3s ease;
+    }
+
+    .cap-item:hover {
+      background-color: var(--bg-charcoal);
+    }
+
+    .cap-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .cap-title {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-bone);
+      margin-bottom: 8px;
+    }
+
+    .cap-detail {
+      font-size: 0.86rem;
+      color: var(--text-ash);
+      font-weight: 300;
+      line-height: 1.55;
+    }
+
+    /* =========================================================================
+       WORK EXPERIENCE TIMELINE
+    ========================================================================= */
+    .timeline-list {
+      margin-top: 56px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.3s ease;
+    }
+
+    @media (min-width: 900px) {
+      .timeline-row {
+        grid-template-columns: 260px 1fr;
+        gap: 48px;
+        padding: 48px 0;
+      }
+    }
+
+    .timeline-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--text-bone);
+      text-transform: uppercase;
+    }
+
+    .timeline-location {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .timeline-role {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--text-bone);
+    }
+
+    .timeline-company {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+      margin-top: 6px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-desc {
+      font-size: 0.96rem;
+      font-weight: 300;
+      color: var(--text-ash);
+      line-height: 1.7;
+      max-width: 68ch;
+      margin-bottom: 20px;
+    }
+
+    .timeline-desc strong {
+      color: var(--text-bone);
+      font-weight: 500;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+      border: 1px solid var(--border-strong);
+      padding: 5px 11px;
+      background-color: var(--bg-charcoal);
+    }
+
+    /* =========================================================================
+       SELECTED WORK & FILTERABLE VISUAL ARCHIVE
+    ========================================================================= */
+    .archive-header-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 900px) {
+      .archive-header-bar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      background-color: var(--bg-charcoal);
+      transition: all 0.25s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-bone);
+    }
+
+    .filter-tab.active {
+      border-color: var(--text-bone);
+      background-color: var(--text-bone);
+      color: var(--bg-obsidian);
+      font-weight: 500;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 680px) {
+      .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .work-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .work-card {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-charcoal);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.35s ease, transform 0.35s var(--ease-cinematic);
+    }
+
+    .work-card:hover {
+      border-color: var(--text-bone);
+      transform: translateY(-3px);
+    }
+
+    .work-card.is-hidden {
+      display: none;
+    }
+
+    .work-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background-color: #0E0E11;
+      overflow: hidden;
+      filter: grayscale(100%) contrast(1.06);
+      transition: filter 0.6s var(--ease-cinematic);
+    }
+
+    .work-card:hover .work-thumb {
+      filter: grayscale(0%) contrast(1);
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .work-body {
+      padding: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .work-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      color: var(--text-bone);
+      margin-bottom: 8px;
+    }
+
+    .work-summary {
+      font-size: 0.85rem;
+      color: var(--text-ash);
+      font-weight: 300;
+      line-height: 1.55;
+    }
+
+    /* =========================================================================
+       BACKGROUND & EDUCATION
+    ========================================================================= */
+    .edu-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 900px) {
+      .edu-grid {
+        grid-template-columns: repeat(3, 1fr);
+        border-left: 1px solid var(--border-hairline);
+      }
+    }
+
+    .edu-cell {
+      padding: 32px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      background-color: var(--bg-obsidian);
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .edu-degree {
+      font-family: var(--font-sans);
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--text-bone);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .edu-school {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      color: var(--text-ash);
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       MONUMENTAL CONTACT FOOTER
+    ========================================================================= */
+    .contact-footer {
+      padding: 96px 0 48px;
+      background-color: var(--bg-charcoal);
+    }
+
+    .footer-cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 10.5vw, 9.5rem);
+      line-height: 0.88;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+      margin-bottom: 40px;
+    }
+
+    .footer-action-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 36px 0;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .footer-action-bar {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .email-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .email-display {
+      font-family: var(--font-mono);
+      font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+      color: var(--text-bone);
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 4px;
+    }
+
+    .footer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 900px) {
+      .footer-socials {
+        justify-content: flex-end;
+      }
+    }
+
+    .footer-socials a {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+      transition: color 0.25s ease;
+    }
+
+    .footer-socials a:hover {
+      color: var(--text-bone);
+    }
+
+    .footer-bottom-meta {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom-meta {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    /* =========================================================================
+       FULL-SCREEN LIGHTBOX MODAL
+    ========================================================================= */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: rgba(9, 9, 11, 0.97);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .lightbox-modal {
+        padding: 36px 48px;
+      }
+    }
+
+    .lightbox-modal.active {
+      display: flex;
+    }
+
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+    }
+
+    .lb-close-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+    }
+
+    .lb-close-btn:hover {
+      background-color: var(--text-bone);
+      color: var(--bg-obsidian);
+    }
+
+    .lb-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
+      overflow: hidden;
+    }
+
+    .lb-frame {
+      width: 100%;
+      max-width: 980px;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lb-frame iframe,
+    .lb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border: 0;
+    }
+
+    .lb-placeholder-content {
+      padding: 32px;
+      text-align: center;
+      max-width: 540px;
+    }
+
+    .lb-placeholder-content h3 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+      color: var(--text-bone);
+    }
+
+    .lb-placeholder-content p {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.65;
+      color: var(--text-ash);
+    }
+
+    .lb-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .lb-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .lb-caption-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+      color: var(--text-bone);
+    }
+
+    .lb-caption-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .lb-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lb-controls button {
+      padding: 10px 18px;
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+    }
+
+    .lb-controls button:hover {
+      background-color: var(--text-bone);
+      color: var(--bg-obsidian);
+    }
+
+    /* =========================================================================
+       SCROLL REVEAL ANIMATION
+    ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s var(--ease-cinematic), transform 0.8s var(--ease-cinematic);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       FIXED SCROLL-AWARE NAVIGATION
+  ========================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="header-logo">
+        ASEEM GUPTA
+        <span>// MARKETING &amp; VISUAL PRODUCTION</span>
+      </a>
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link" data-section="about">ABOUT</a>
+        <a href="#expertise" class="nav-link" data-section="expertise">EXPERTISE</a>
+        <a href="#experience" class="nav-link" data-section="experience">EXPERIENCE</a>
+        <a href="#work" class="nav-link" data-section="work">SELECTED WORK</a>
+        <a href="#education" class="nav-link" data-section="education">EDUCATION</a>
+        <a href="#contact" class="nav-link" data-section="contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Pinned Right-Rail Social Links -->
+  <aside class="pinned-rail" aria-label="Quick Links">
+    <a href="#contact">EMAIL</a>
+    <a href="#work">VIMEO / YOUTUBE</a>
+    <a href="#work">INSTAGRAM</a>
+    <a href="#contact">LINKEDIN</a>
+  </aside>
+
+  <!-- =========================================================================
+       1. MONUMENTAL HERO
+  ========================================================================= -->
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-meta-top reveal">
+          <span>MARKETING GENERALIST &amp; VISUAL CONTENT PRODUCER</span>
+          <span class="status-indicator">
+            <span class="status-dot"></span>
+            RICHMOND / VANCOUVER, BC
+          </span>
+        </div>
+
+        <h1 class="hero-display reveal">ASEEM GUPTA</h1>
+
+        <div class="hero-bottom-grid">
+          <div class="reveal">
+            <p class="hero-lead">
+              Three years running digital marketing, e-commerce growth, and in-house photo/video production end to end — from <strong>automotive events at Porsche Centre Richmond</strong> to <strong>scaling a traditional jewelry brand Canada-wide</strong>.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#work" class="btn-mono solid">VIEW SELECTED WORK &rarr;</a>
+              <a href="#contact" class="btn-mono outline">GET IN TOUCH</a>
+            </div>
+          </div>
+
+          <!-- Hero Editorial Visual Slot -->
+          <div class="visual-plate reveal" onclick="openLightbox(0)" style="cursor:pointer;">
+            <div class="plate-media">
+              <!-- Replace .slot-canvas with <img src="your-hero-photo.jpg" alt="Porsche Event Production" /> -->
+              <div class="slot-canvas">
+                <span class="slot-badge">PLATE 00 // FEATURED REEL &amp; STILL</span>
+                <div class="slot-center-prompt">
+                  <span>DROP HERO STILL OR REEL THUMBNAIL</span>
+                  <small>16:10 ASPECT RATIO &bull; GRAYSCALE-TO-COLOR ON HOVER</small>
+                </div>
+                <span class="slot-badge">CLICK TO PREVIEW IN LIGHTBOX</span>
+              </div>
+            </div>
+            <div class="plate-caption">
+              <span>PORSCHE CENTRE RICHMOND — IN-HOUSE PRODUCTION</span>
+              <span>RICHMOND / VANCOUVER, BC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         2. ABOUT & STORYTELLING SPREAD
+    ========================================================================= -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <span class="section-eyebrow reveal">01 // NARRATIVE &amp; APPROACH</span>
+        <h2 class="section-heading reveal">STRATEGY EXECUTED<br />BEHIND THE LENS.</h2>
+
+        <div class="about-grid">
+          <!-- Left Narrative Column -->
+          <div class="about-narrative reveal">
+            <p>
+              Most marketers write creative briefs and wait weeks for agencies or freelancers to interpret them. My path started in <strong>business administration and cross-functional team leadership in India</strong>—eventually managing a 12-person design, development, and content unit—before relocating to Vancouver to build full-funnel marketing systems hands-on.
+            </p>
+            <p>
+              Over the past three-plus years across the Lower Mainland, I have owned the entire pipeline: <strong>conceiving campaigns, picking up the camera, cutting the reels, designing Figma storefronts, and running Meta lead-generation</strong> that brings real customers through the door.
+            </p>
+
+            <blockquote class="pull-quote">
+              &ldquo;20+ TRACKED IN-STORE REDEMPTIONS FROM A SINGLE IN-HOUSE VIDEO CAMPAIGN.&rdquo;
+            </blockquote>
+
+            <p>
+              Whether capturing flagship automotive gatherings like <em>Shades of Stuttgart</em> at Porsche Centre Richmond or taking Bagga Jewels from local walk-ins to shipping orders nationwide in six months, every frame and landing page is built to convert—not just collect impressions.
+            </p>
+          </div>
+
+          <!-- Right Staggered Photography Frames -->
+          <div class="about-frames-stack reveal">
+            <!-- Frame 1 -->
+            <div class="visual-plate" onclick="openLightbox(0)" style="cursor:pointer;">
+              <div class="plate-media">
+                <div class="slot-canvas">
+                  <span class="slot-badge">FRAME 01 // AUTOMOTIVE</span>
+                  <div class="slot-center-prompt">
+                    <span>PORSCHE CENTRE RICHMOND</span>
+                    <small>EVENT &amp; PROMO COVERAGE STILL</small>
+                  </div>
+                  <span class="slot-badge">DAVINCI RESOLVE / STILLS</span>
+                </div>
+              </div>
+              <div class="plate-caption">
+                <span>PORSCHE CENTRE RICHMOND — EVENT &amp; PROMO COVERAGE</span>
+                <span>2025 – PRESENT</span>
+              </div>
+            </div>
+
+            <!-- Frames 2 & 3 Side-by-Side -->
+            <div class="about-sub-plates">
+              <div class="visual-plate" onclick="openLightbox(2)" style="cursor:pointer;">
+                <div class="plate-media square">
+                  <div class="slot-canvas">
+                    <span class="slot-badge">FRAME 02 // MACRO</span>
+                    <div class="slot-center-prompt">
+                      <span>BAGGA JEWELS</span>
+                      <small>MACRO PRODUCT STILL</small>
+                    </div>
+                    <span class="slot-badge">SHOPIFY LAUNCH</span>
+                  </div>
+                </div>
+                <div class="plate-caption">
+                  <span>BAGGA JEWELS — MACRO PRODUCT &amp; E-COMMERCE LAUNCH</span>
+                </div>
+              </div>
+
+              <div class="visual-plate" onclick="openLightbox(4)" style="cursor:pointer;">
+                <div class="plate-media square">
+                  <div class="slot-canvas">
+                    <span class="slot-badge">FRAME 03 // IDENTITY</span>
+                    <div class="slot-center-prompt">
+                      <span>THE SCALING SPACE</span>
+                      <small>BRAND &amp; WEB DIRECTION</small>
+                    </div>
+                    <span class="slot-badge">VANCOUVER, BC</span>
+                  </div>
+                </div>
+                <div class="plate-caption">
+                  <span>THE SCALING SPACE — BRAND &amp; WEB DIRECTION</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. EXPERTISE (ARCHITECTURAL 2x4 GRID)
+    ========================================================================= -->
+    <section id="expertise" class="section-block">
+      <div class="container">
+        <div class="expertise-layout">
+          <div class="reveal">
+            <span class="section-eyebrow">02 // DISCIPLINES</span>
+            <h2 class="section-heading">CORE<br />CAPABILITIES</h2>
+            <p class="expertise-intro">
+              Full-stack marketing and visual production capabilities built for brands that value speed, visual craft, and measurable commercial outcomes.
+            </p>
+          </div>
+
+          <div class="capabilities-matrix reveal">
+            <div class="cap-item">
+              <span class="cap-num">01</span>
+              <h3 class="cap-title">End-to-End Digital Marketing</h3>
+              <p class="cap-detail">Full-funnel campaign planning, social channel ownership, offer attribution, and Mailchimp lifecycle execution.</p>
+            </div>
+            <div class="cap-item">
+              <span class="cap-num">02</span>
+              <h3 class="cap-title">Automotive &amp; Event Videography</h3>
+              <p class="cap-detail">On-location dealership event coverage, inventory walkarounds, and service promotional video shoots.</p>
+            </div>
+            <div class="cap-item">
+              <span class="cap-num">03</span>
+              <h3 class="cap-title">Macro &amp; Product Photography</h3>
+              <p class="cap-detail">Studio lighting and high-detail macro photography for fine jewelry, retail catalogs, and vehicle inventory.</p>
+            </div>
+            <div class="cap-item">
+              <span class="cap-num">04</span>
+              <h3 class="cap-title">E-Commerce &amp; Shopify / Etsy Growth</h3>
+              <p class="cap-detail">Zero-to-one online store builds, product listing optimization, and scaling local retail to national shipping.</p>
+            </div>
+            <div class="cap-item">
+              <span class="cap-num">05</span>
+              <h3 class="cap-title">Meta Paid Social &amp; Lead-Gen</h3>
+              <p class="cap-detail">Direct-response Facebook and Instagram lead campaigns engineered to drive tracked showroom walk-ins.</p>
+            </div>
+            <div class="cap-item">
+              <span class="cap-num">06</span>
+              <h3 class="cap-title">Web Design &amp; Launch Direction</h3>
+              <p class="cap-detail">Figma UI/UX wireframing and technical direction of Shopify and custom web developers through launch.</p>
+            </div>
+            <div class="cap-item">
+              <span class="cap-num">07</span>
+              <h3 class="cap-title">Short-Form Video &amp; Reels Editing</h3>
+              <p class="cap-detail">Pacing, sound design, and color grading in DaVinci Resolve and CapCut built for high retention.</p>
+            </div>
+            <div class="cap-item">
+              <span class="cap-num">08</span>
+              <h3 class="cap-title">Brand Identity &amp; Local SEO</h3>
+              <p class="cap-detail">Logo systems, brand guidelines, print collateral, and Google Business Profile optimization for inbound search.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. WORK EXPERIENCE TIMELINE
+    ========================================================================= -->
+    <section id="experience" class="section-block">
+      <div class="container">
+        <span class="section-eyebrow reveal">03 // TRACK RECORD</span>
+        <h2 class="section-heading reveal">WORK EXPERIENCE</h2>
+
+        <div class="timeline-list">
+          <!-- Role 1 -->
+          <article class="timeline-row reveal">
+            <div class="timeline-meta">
+              <span class="timeline-period">2025 — PRESENT</span>
+              <span class="timeline-location">RICHMOND, BC</span>
+            </div>
+            <div>
+              <h3 class="timeline-role">MEDIA &amp; CONTENT PRODUCTION</h3>
+              <div class="timeline-company">PORSCHE CENTRE RICHMOND</div>
+              <p class="timeline-desc">
+                Shoot and cut 100% of dealership media in-house—spanning flagship event coverage (beginning with <em>Shades of Stuttgart</em> in August 2025), vehicle inventory photography, and targeted promotional reels. Collaborated with service and marketing managers on a tire campaign where the offer code was spoken exclusively in the video audio, generating <strong>20+ tracked in-store customer redemptions</strong>.
+              </p>
+              <div class="tag-row">
+                <span class="mono-tag">Event Coverage</span>
+                <span class="mono-tag">Promotional Video</span>
+                <span class="mono-tag">Inventory Photography</span>
+                <span class="mono-tag">Campaign Execution</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="timeline-row reveal">
+            <div class="timeline-meta">
+              <span class="timeline-period">2021 — 2024</span>
+              <span class="timeline-location">LOWER MAINLAND, BC</span>
+            </div>
+            <div>
+              <h3 class="timeline-role">DIGITAL MARKETING, IN-HOUSE</h3>
+              <div class="timeline-company">MOTOR WORLD AUTOS &amp; BAGGA JEWELS</div>
+              <p class="timeline-desc">
+                Owned all digital marketing across two sister brands under one owner: a vehicle-financing used car dealership and a traditional Indian gold and silver jewelry retailer. <strong>Took Bagga Jewels from in-store-only to shipping orders Canada-wide within six months</strong> by launching its first online store from zero. Shot 100% of content (5–6 vehicles per shoot day at ~20 photos and 1 video each, plus macro jewelry coverage), designed both websites in Figma while directing a Shopify developer, and ran Meta lead-gen campaigns regularly cited by walk-in customers.
+              </p>
+              <div class="tag-row">
+                <span class="mono-tag">E-Commerce Scaling</span>
+                <span class="mono-tag">Macro Photography</span>
+                <span class="mono-tag">Meta Lead-Gen</span>
+                <span class="mono-tag">Figma &amp; Shopify</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="timeline-row reveal">
+            <div class="timeline-meta">
+              <span class="timeline-period">2024 — PRESENT</span>
+              <span class="timeline-location">VANCOUVER, BC</span>
+            </div>
+            <div>
+              <h3 class="timeline-role">DIGITAL MARKETING &amp; WEB CONSULTANT</h3>
+              <div class="timeline-company">THE SCALING SPACE</div>
+              <p class="timeline-desc">
+                Deliver end-to-end launch packages for local businesses—covering brand identity, website build, Google Business Profile, Facebook Business setup, and photography/video. Scope, price, and direct each project with the owner, bringing in specialist contractors for custom development and video editing where needed (including <strong>Canwide Mortgages</strong> logo design, brand guidelines, and website).
+              </p>
+              <div class="tag-row">
+                <span class="mono-tag">Brand Identity</span>
+                <span class="mono-tag">Web Launches</span>
+                <span class="mono-tag">Local Search</span>
+                <span class="mono-tag">Creative Direction</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 4 -->
+          <article class="timeline-row reveal">
+            <div class="timeline-meta">
+              <span class="timeline-period">2022</span>
+              <span class="timeline-location">VANCOUVER, BC &amp; AUCKLAND, NZ</span>
+            </div>
+            <div>
+              <h3 class="timeline-role">FREELANCE — BRAND, WEB &amp; LOCAL SEARCH</h3>
+              <div class="timeline-company">INDEPENDENT PROJECTS</div>
+              <p class="timeline-desc">
+                Executed full brand and digital launches for <strong>Rapid Movers &amp; Freight (Auckland, NZ)</strong>—whose website remains live and generating inbound enquiries four years post-launch alongside active Google Business reviews—and <strong>Your Medi Coach (Vancouver, BC)</strong>, delivering identity, print collateral, website, Google Business Profile, and Facebook Business setup.
+              </p>
+              <div class="tag-row">
+                <span class="mono-tag">Identity &amp; Print</span>
+                <span class="mono-tag">Website Build</span>
+                <span class="mono-tag">Google Business Profile</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 5 -->
+          <article class="timeline-row reveal">
+            <div class="timeline-meta">
+              <span class="timeline-period">2018 — 2019</span>
+              <span class="timeline-location">INDIA</span>
+            </div>
+            <div>
+              <h3 class="timeline-role">PROJECT COORDINATOR / TEAM LEAD</h3>
+              <div class="timeline-company">IDEAUSHER TECHNOLOGIES</div>
+              <p class="timeline-desc">
+                Joined as an intern and progressed into project coordination, <strong>leading a 12-person cross-functional team</strong> across design, development, and content. Owned the delivery lifecycle from initial client scoping and inter-disciplinary handoffs through to live product launch.
+              </p>
+              <div class="tag-row">
+                <span class="mono-tag">Team Leadership</span>
+                <span class="mono-tag">Client Scoping</span>
+                <span class="mono-tag">Delivery Management</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. SELECTED WORK & FILTERABLE VISUAL ARCHIVE
+    ========================================================================= -->
+    <section id="work" class="section-block">
+      <div class="container">
+        <div class="archive-header-bar reveal">
+          <div>
+            <span class="section-eyebrow">04 // VISUAL ARCHIVE</span>
+            <h2 class="section-heading">SELECTED WORK</h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="filter-controls" role="tablist" aria-label="Filter Portfolio Work">
+            <button class="filter-tab active" data-filter="all">ALL [06]</button>
+            <button class="filter-tab" data-filter="video">VIDEO &amp; REELS [02]</button>
+            <button class="filter-tab" data-filter="photo">AUTOMOTIVE &amp; PRODUCT [02]</button>
+            <button class="filter-tab" data-filter="web">WEB &amp; IDENTITY [02]</button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <!-- Work Item 01 -->
+          <article class="work-card reveal" data-category="video" onclick="openLightbox(0)">
+            <div class="work-thumb">
+              <div class="slot-canvas">
+                <span class="slot-badge">01 // VIDEO &amp; REELS</span>
+                <div class="slot-center-prompt">
+                  <span>SHADES OF STUTTGART</span>
+                  <small>EVENT RECAP FILM &bull; CLICK TO PREVIEW</small>
+                </div>
+                <span class="slot-badge">PORSCHE CENTRE RICHMOND</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>PORSCHE CENTRE RICHMOND</span>
+                <span>2025</span>
+              </div>
+              <h3 class="work-title">SHADES OF STUTTGART — EVENT FILM</h3>
+              <p class="work-summary">Full on-site cinematography and DaVinci Resolve edit capturing Porsche Centre Richmond's flagship enthusiast gathering.</p>
+            </div>
+          </article>
+
+          <!-- Work Item 02 -->
+          <article class="work-card reveal" data-category="video" onclick="openLightbox(1)">
+            <div class="work-thumb">
+              <div class="slot-canvas">
+                <span class="slot-badge">02 // VIDEO &amp; REELS</span>
+                <div class="slot-center-prompt">
+                  <span>TIRE PROMO REEL</span>
+                  <small>20+ TRACKED REDEMPTIONS &bull; CLICK TO PREVIEW</small>
+                </div>
+                <span class="slot-badge">SERVICE CAMPAIGN</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>PORSCHE SERVICE DEPT.</span>
+                <span>2025</span>
+              </div>
+              <h3 class="work-title">AUDIO-CODE TIRE PROMOTION REEL</h3>
+              <p class="work-summary">Short-form promotional reel featuring a spoken-only offer code that drove 20+ verified in-store customer redemptions.</p>
+            </div>
+          </article>
+
+          <!-- Work Item 03 -->
+          <article class="work-card reveal" data-category="photo" onclick="openLightbox(2)">
+            <div class="work-thumb">
+              <div class="slot-canvas">
+                <span class="slot-badge">03 // AUTOMOTIVE &amp; PRODUCT</span>
+                <div class="slot-center-prompt">
+                  <span>BAGGA JEWELS MACRO</span>
+                  <small>GOLD &amp; SILVER STUDIO STILLS</small>
+                </div>
+                <span class="slot-badge">E-COMMERCE CATALOG</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>BAGGA JEWELS</span>
+                <span>2021 – 2024</span>
+              </div>
+              <h3 class="work-title">FINE JEWELRY MACRO &amp; PRODUCT SUITE</h3>
+              <p class="work-summary">Studio product and macro photography supporting Bagga Jewels' expansion from local walk-ins to Canada-wide online orders.</p>
+            </div>
+          </article>
+
+          <!-- Work Item 04 -->
+          <article class="work-card reveal" data-category="photo" onclick="openLightbox(3)">
+            <div class="work-thumb">
+              <div class="slot-canvas">
+                <span class="slot-badge">04 // AUTOMOTIVE &amp; PRODUCT</span>
+                <div class="slot-center-prompt">
+                  <span>INVENTORY &amp; META ADS</span>
+                  <small>VEHICLE PHOTOGRAPHY &amp; WALKAROUNDS</small>
+                </div>
+                <span class="slot-badge">MOTOR WORLD AUTOS</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>MOTOR WORLD AUTOS</span>
+                <span>2021 – 2024</span>
+              </div>
+              <h3 class="work-title">DEALERSHIP INVENTORY &amp; LEAD-GEN SHOOTS</h3>
+              <p class="work-summary">High-volume vehicle shoot workflow (5–6 cars per shoot day) paired with Meta lead-generation ads cited by showroom buyers.</p>
+            </div>
+          </article>
+
+          <!-- Work Item 05 -->
+          <article class="work-card reveal" data-category="web" onclick="openLightbox(4)">
+            <div class="work-thumb">
+              <div class="slot-canvas">
+                <span class="slot-badge">05 // WEB &amp; IDENTITY</span>
+                <div class="slot-center-prompt">
+                  <span>CANWIDE MORTGAGES</span>
+                  <small>LOGO, BRAND GUIDELINES &amp; WEBSITE</small>
+                </div>
+                <span class="slot-badge">THE SCALING SPACE</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>CANWIDE MORTGAGES</span>
+                <span>2024</span>
+              </div>
+              <h3 class="work-title">BRAND IDENTITY &amp; WEB ARCHITECTURE</h3>
+              <p class="work-summary">Complete visual identity system, logo mark, brand book, and responsive web build delivered via The Scaling Space.</p>
+            </div>
+          </article>
+
+          <!-- Work Item 06 -->
+          <article class="work-card reveal" data-category="web" onclick="openLightbox(5)">
+            <div class="work-thumb">
+              <div class="slot-canvas">
+                <span class="slot-badge">06 // WEB &amp; IDENTITY</span>
+                <div class="slot-center-prompt">
+                  <span>SHOPIFY &amp; LOCAL LAUNCHES</span>
+                  <small>BAGGA JEWELS / RAPID MOVERS / MEDI COACH</small>
+                </div>
+                <span class="slot-badge">FIGMA &rarr; LIVE</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-kicker">
+                <span>E-COMMERCE &amp; LOCAL SEARCH</span>
+                <span>2022 – 2024</span>
+              </div>
+              <h3 class="work-title">ZERO-TO-ONE STOREFRONTS &amp; GBP LAUNCHES</h3>
+              <p class="work-summary">Figma-designed Shopify storefronts and Google Business Profile launches generating sustained organic leads across BC and NZ.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. BACKGROUND & EDUCATION
+    ========================================================================= -->
+    <section id="education" class="section-block">
+      <div class="container">
+        <span class="section-eyebrow reveal">05 // CREDENTIALS</span>
+        <h2 class="section-heading reveal">EDUCATION &amp; CERTIFICATIONS</h2>
+
+        <div class="edu-grid reveal">
+          <div class="edu-cell">
+            <span class="edu-year">2020 — 2021</span>
+            <h3 class="edu-degree">Business &amp; Project Management, Post-Degree Certificate</h3>
+            <p class="edu-school">Vancouver Community College, Downtown Campus — Vancouver, BC</p>
+          </div>
+
+          <div class="edu-cell">
+            <span class="edu-year">2015 — 2018</span>
+            <h3 class="edu-degree">Bachelor of Business Administration</h3>
+            <p class="edu-school">DAV College, Sector 10 — Chandigarh, India</p>
+          </div>
+
+          <div class="edu-cell">
+            <span class="edu-year">CERTIFICATIONS</span>
+            <h3 class="edu-degree">Content Marketing &amp; Digital Marketing</h3>
+            <p class="edu-school">HubSpot Academy (Content Marketing) &bull; Google Digital Marketing (Coursera)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       7. MONUMENTAL CONTACT FOOTER
+  ========================================================================= -->
+  <footer id="contact" class="contact-footer">
+    <div class="container">
+      <span class="section-eyebrow reveal">06 // INQUIRIES &amp; COLLABORATION</span>
+      <h2 class="footer-cta-title reveal">LET&rsquo;S BUILD SOMETHING WORTH WATCHING.</h2>
+
+      <div class="footer-action-bar reveal">
+        <div class="email-block">
+          <a href="mailto:aseem.gupta@email.com" class="email-display" id="emailText">aseem.gupta@email.com</a>
+          <button type="button" class="btn-mono outline" id="copyEmailBtn" onclick="copyEmail()">COPY EMAIL</button>
+        </div>
+
+        <div class="footer-socials">
+          <a href="#work">INSTAGRAM</a>
+          <a href="#work">VIMEO / YOUTUBE</a>
+          <a href="#contact">LINKEDIN</a>
+          <a href="#experience">RESUME PDF</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-meta">
+        <span>VANCOUVER / RICHMOND, BC — &copy; 2026 ASEEM GUPTA</span>
+        <span>AVAILABLE FOR IN-HOUSE MARKETING, E-COMMERCE &amp; CONTENT ROLES</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       FULL-SCREEN LIGHTBOX MODAL (SUPPORTS IMAGES & VIDEO EMBEDS)
+  ========================================================================= -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-top">
+      <span id="lbCounter">PLATE 01 / 06 — VIDEO &amp; REELS</span>
+      <button type="button" class="lb-close-btn" onclick="closeLightbox()">CLOSE [ESC]</button>
+    </div>
+
+    <div class="lb-center">
+      <div class="lb-frame" id="lbMediaContainer">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </div>
+
+    <div class="lb-bottom">
+      <div>
+        <div class="lb-caption-meta" id="lbClient">PORSCHE CENTRE RICHMOND &bull; 2025</div>
+        <div class="lb-caption-title" id="lbTitle">SHADES OF STUTTGART — EVENT FILM</div>
+      </div>
+      <div class="lb-controls">
+        <button type="button" onclick="navigateLightbox(-1)">&larr; PREV</button>
+        <button type="button" onclick="navigateLightbox(1)">NEXT &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VANILLA JAVASCRIPT: SCROLL NAV, REVEAL, FILTER & LIGHTBOX
+  ========================================================================= -->
+  <script>
+    // 1. Portfolio Media Items Array (Swap 'mediaType' to 'image' or 'video' and add your real URLs anytime)
+    const portfolioItems = [
+      {
+        indexLabel: 'PLATE 01 / 06 — VIDEO & REELS',
+        client: 'PORSCHE CENTRE RICHMOND • 2025',
+        title: 'SHADES OF STUTTGART — EVENT FILM',
+        mediaType: 'placeholder', // Change to 'video' and set embedUrl: 'https://www.youtube.com/embed/YOUR_ID'
+        embedUrl: '',
+        imageUrl: '',
+        placeholderNote: 'VIDEO SLOT READY — PASTE YOUR UNLISTED YOUTUBE OR VIMEO EMBED URL IN portfolioItems[0].embedUrl TO PLAY HERE.'
+      },
+      {
+        indexLabel: 'PLATE 02 / 06 — VIDEO & REELS',
+        client: 'PORSCHE SERVICE DEPT. • 2025',
+        title: 'AUDIO-CODE TIRE PROMOTION REEL (20+ REDEMPTIONS)',
+        mediaType: 'placeholder',
+        embedUrl: '',
+        imageUrl: '',
+        placeholderNote: 'REEL SLOT READY — PASTE YOUR TIRE PROMO VIDEO EMBED OR MP4 LINK IN portfolioItems[1] TO PLAY HERE.'
+      },
+      {
+        indexLabel: 'PLATE 03 / 06 — AUTOMOTIVE & PRODUCT',
+        client: 'BAGGA JEWELS • 2021 – 2024',
+        title: 'FINE JEWELRY MACRO & PRODUCT PHOTOGRAPHY',
+        mediaType: 'placeholder', // Change to 'image' and set imageUrl: 'images/bagga-macro.jpg'
+        embedUrl: '',
+        imageUrl: '',
+        placeholderNote: 'PHOTO SLOT READY — ADD YOUR HIGH-RES BAGGA JEWELS MACRO PRODUCT STILL PATH IN portfolioItems[2].imageUrl.'
+      },
+      {
+        indexLabel: 'PLATE 04 / 06 — AUTOMOTIVE & PRODUCT',
+        client: 'MOTOR WORLD AUTOS • 2021 – 2024',
+        title: 'DEALERSHIP INVENTORY & META LEAD-GEN SHOOTS',
+        mediaType: 'placeholder',
+        embedUrl: '',
+        imageUrl: '',
+        placeholderNote: 'PHOTO / VIDEO SLOT READY — ADD YOUR VEHICLE SHOOT STILLS OR META AD CREATIVE IN portfolioItems[3].'
+      },
+      {
+        indexLabel: 'PLATE 05 / 06 — WEB & IDENTITY',
+        client: 'CANWIDE MORTGAGES • 2024',
+        title: 'BRAND IDENTITY, LOGO & WEB ARCHITECTURE',
+        mediaType: 'placeholder',
+        embedUrl: '',
+        imageUrl: '',
+        placeholderNote: 'GRAPHIC / UI SLOT READY — ADD YOUR CANWIDE MORTGAGES LOGO BOARD OR WEBSITE SCREENSHOT IN portfolioItems[4].'
+      },
+      {
+        indexLabel: 'PLATE 06 / 06 — WEB & IDENTITY',
+        client: 'E-COMMERCE & LOCAL LAUNCHES • 2022 – 2024',
+        title: 'BAGGA JEWELS SHOPIFY & CLIENT WEB LAUNCHES',
+        mediaType: 'placeholder',
+        embedUrl: '',
+        imageUrl: '',
+        placeholderNote: 'UI SHOWCASE SLOT READY — ADD SCREENSHOTS OF BAGGA JEWELS SHOPIFY, RAPID MOVERS, OR YOUR MEDI COACH IN portfolioItems[5].'
+      }
+    ];
+
+    let activeLightboxIndex = 0;
+
+    function renderLightbox() {
+      const item = portfolioItems[activeLightboxIndex];
+      document.getElementById('lbCounter').textContent = item.indexLabel;
+      document.getElementById('lbClient').textContent = item.client;
+      document.getElementById('lbTitle').textContent = item.title;
+
+      const container = document.getElementById('lbMediaContainer');
+      if (item.mediaType === 'video' && item.embedUrl) {
+        container.innerHTML = `<iframe src="${item.embedUrl}" title="${item.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (item.mediaType === 'image' && item.imageUrl) {
+        container.innerHTML = `<img src="${item.imageUrl}" alt="${item.title}" />`;
+      } else {
+        container.innerHTML = `
+          <div class="lb-placeholder-content">
+            <h3>${item.title}</h3>
+            <p>${item.placeholderNote}</p>
+          </div>
+        `;
+      }
+    }
+
+    function openLightbox(index) {
+      activeLightboxIndex = index;
+      renderLightbox();
+      document.getElementById('lightboxModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('active');
+      document.getElementById('lbMediaContainer').innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    function navigateLightbox(step) {
+      activeLightboxIndex = (activeLightboxIndex + step + portfolioItems.length) % portfolioItems.length;
+      renderLightbox();
+    }
+
+    // Keyboard navigation for Lightbox
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightboxModal');
+      if (!modal.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    });
+
+    // 2. Interactive Filter Tabs for Selected Work
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const workCards = document.querySelectorAll('.work-card');
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const category = tab.getAttribute('data-filter');
+
+        workCards.forEach((card) => {
+          if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.classList.remove('is-hidden');
+          } else {
+            card.classList.add('is-hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Scroll-Aware Header Hide/Show & Active Section Tracking
+    let lastScrollY = window.scrollY;
+    const header = document.getElementById('siteHeader');
+    const sections = document.querySelectorAll('main section[id], footer[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+
+      // Hide header when scrolling down past 140px; reveal on upward scroll
+      if (currentScrollY > 140 && currentScrollY > lastScrollY) {
+        header.classList.add('nav-hidden');
+      } else {
+        header.classList.remove('nav-hidden');
+      }
+      lastScrollY = currentScrollY;
+
+      // Active section tracking
+      let currentSectionId = '';
+      sections.forEach((sec) => {
+        const top = sec.offsetTop - 160;
+        if (currentScrollY >= top) {
+          currentSectionId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-section') === currentSectionId) {
+          link.classList.add('active');
+        }
+      });
+    }, { passive: true });
+
+    // 4. Staggered Scroll-Reveal IntersectionObserver
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // 5. iFrame-Safe Email Copy Utility
+    function copyEmail() {
+      const email = document.getElementById('emailText').textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const btn = document.getElementById('copyEmailBtn');
+      btn.textContent = 'COPIED';
+      setTimeout(() => {
+        btn.textContent = 'COPY EMAIL';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
