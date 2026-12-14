@@ -136,6 +136,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .header-logo span {
@@ -146,28 +148,83 @@
       display: none;
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 960px) {
       .header-logo span {
         display: inline;
       }
     }
 
     .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .nav-menu::-webkit-scrollbar {
       display: none;
+      align-items: center;
+      gap: 24px;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 900px) {
       .nav-menu {
-        gap: 28px;
+        display: flex;
       }
+    }
+
+    .mobile-menu-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      background-color: var(--bg-charcoal);
+    }
+
+    @media (min-width: 900px) {
+      .mobile-menu-trigger {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: var(--bg-obsidian);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: auto 0;
+    }
+
+    .mobile-drawer-links a {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      color: var(--text-bone);
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 12px;
+    }
+
+    .mobile-drawer-links a span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
     }
 
     .nav-link {
@@ -248,14 +305,57 @@
        MONUMENTAL HERO SECTION
     ========================================================================= */
     .hero-section {
-      padding: 112px 0 72px;
+      position: relative;
+      padding: 120px 0 80px;
       border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+      min-height: 88vh;
+      display: flex;
+      align-items: flex-end;
     }
 
     @media (min-width: 768px) {
       .hero-section {
-        padding: 140px 0 96px;
+        padding: 156px 0 104px;
+        min-height: 92vh;
       }
+    }
+
+    .hero-bg-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-bg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      filter: grayscale(100%) contrast(1.12) brightness(0.68);
+      display: block;
+    }
+
+    @media (min-width: 900px) {
+      .hero-bg-media img {
+        object-position: 50% 42%; /* portrait photo; the original 78% 20% assumed a landscape shot */
+        filter: grayscale(100%) contrast(1.1) brightness(0.75);
+      }
+    }
+
+    .hero-bg-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(9, 9, 11, 0.94) 0%, rgba(9, 9, 11, 0.76) 48%, rgba(9, 9, 11, 0.35) 100%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.25) 45%, rgba(9, 9, 11, 0.96) 100%);
+    }
+
+    .hero-content-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
     }
 
     .hero-meta-top {
@@ -293,7 +393,7 @@
 
     .hero-display {
       font-family: var(--font-display);
-      font-size: clamp(4.4rem, 15.5vw, 14.5rem);
+      font-size: clamp(3.9rem, 15vw, 13.5rem);
       line-height: 0.86;
       letter-spacing: 0.015em;
       text-transform: uppercase;
@@ -304,16 +404,16 @@
     .hero-bottom-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 36px;
+      gap: 28px;
       align-items: end;
-      border-top: 1px solid var(--border-hairline);
-      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 28px;
     }
 
     @media (min-width: 960px) {
       .hero-bottom-grid {
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 64px;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 48px;
       }
     }
 
@@ -332,9 +432,39 @@
 
     .hero-cta-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
+      flex-direction: column;
+      gap: 12px;
       margin-top: 28px;
+    }
+
+    @media (min-width: 480px) {
+      .hero-cta-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+    }
+
+    .hero-portrait-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+      border-left: 1px solid var(--border-strong);
+      padding-left: 14px;
+      justify-self: start;
+    }
+
+    @media (min-width: 960px) {
+      .hero-portrait-tag {
+        justify-self: end;
+        text-align: right;
+        border-left: none;
+        border-right: 1px solid var(--border-strong);
+        padding-left: 0;
+        padding-right: 14px;
+      }
     }
 
     .btn-mono {
@@ -752,7 +882,7 @@
     .archive-header-bar {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
       margin-bottom: 48px;
     }
 
@@ -764,124 +894,218 @@
       }
     }
 
-    .filter-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-tab {
+    .archive-subnote {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 10px 16px;
-      border: 1px solid var(--border-hairline);
-      color: var(--text-muted);
-      background-color: var(--bg-charcoal);
-      transition: all 0.25s ease;
+      color: var(--text-ash);
+      max-width: 44ch;
     }
 
-    .filter-tab:hover {
-      border-color: var(--border-strong);
-      color: var(--text-bone);
-    }
-
-    .filter-tab.active {
-      border-color: var(--text-bone);
-      background-color: var(--text-bone);
-      color: var(--bg-obsidian);
-      font-weight: 500;
-    }
-
-    .work-grid {
+    .projects-showcase-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 32px;
     }
 
-    @media (min-width: 680px) {
-      .work-grid {
+    @media (min-width: 960px) {
+      .projects-showcase-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 36px;
       }
     }
 
-    @media (min-width: 1120px) {
-      .work-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .work-card {
+    .project-card {
       border: 1px solid var(--border-hairline);
       background-color: var(--bg-charcoal);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      cursor: pointer;
       transition: border-color 0.35s ease, transform 0.35s var(--ease-cinematic);
     }
 
-    .work-card:hover {
-      border-color: var(--text-bone);
-      transform: translateY(-3px);
+    .project-card:hover {
+      border-color: var(--border-strong);
     }
 
-    .work-card.is-hidden {
-      display: none;
-    }
-
-    .work-thumb {
+    .project-cover {
       position: relative;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 9;
       background-color: #0E0E11;
       overflow: hidden;
+      cursor: pointer;
       filter: grayscale(100%) contrast(1.06);
       transition: filter 0.6s var(--ease-cinematic);
     }
 
-    .work-card:hover .work-thumb {
+    .project-card:hover .project-cover {
       filter: grayscale(0%) contrast(1);
     }
 
-    .work-thumb img {
+    .project-cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .work-body {
-      padding: 20px;
-      border-top: 1px solid var(--border-hairline);
+    .media-count-pill {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      background-color: rgba(9, 9, 11, 0.9);
+      border: 1px solid var(--border-strong);
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-bone);
     }
 
-    .work-kicker {
+    .project-body {
+      padding: 24px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .project-kicker {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-bottom: 8px;
     }
 
-    .work-title {
+    .project-title {
       font-family: var(--font-display);
-      font-size: 1.65rem;
-      letter-spacing: 0.03em;
-      line-height: 1.05;
+      font-size: clamp(1.95rem, 3vw, 2.45rem);
+      letter-spacing: 0.025em;
+      line-height: 0.98;
       color: var(--text-bone);
-      margin-bottom: 8px;
     }
 
-    .work-summary {
-      font-size: 0.85rem;
+    .project-summary {
+      font-size: 0.9rem;
       color: var(--text-ash);
       font-weight: 300;
-      line-height: 1.55;
+      line-height: 1.6;
+    }
+
+    /* Mini Preview Strip of 4 Clickable Assets inside each Project Card */
+    .mini-strip-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .mini-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .mini-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--border-hairline);
+      background-color: #0D0D10;
+      overflow: hidden;
+      cursor: pointer;
+      filter: grayscale(100%);
+      transition: border-color 0.25s ease, filter 0.35s ease;
+    }
+
+    .mini-thumb:hover {
+      border-color: var(--text-bone);
+      filter: grayscale(0%);
+    }
+
+    .mini-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mini-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      text-align: center;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    .mini-thumb-type {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-ash);
+    }
+
+    .mini-play-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background-color: rgba(9, 9, 11, 0.88);
+      border: 1px solid var(--border-strong);
+      padding: 2px 5px;
+      font-family: var(--font-mono);
+      font-size: 0.54rem;
+      letter-spacing: 0.08em;
+      color: var(--text-bone);
+    }
+
+    .project-card-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .explore-project-btn {
+      width: 100%;
+      justify-content: space-between;
+      padding: 13px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid var(--text-bone);
+      background-color: transparent;
+      color: var(--text-bone);
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .explore-project-btn:hover {
+      background-color: var(--text-bone);
+      color: var(--bg-obsidian);
     }
 
     /* =========================================================================
@@ -983,6 +1207,7 @@
       letter-spacing: 0.04em;
       border-bottom: 1px solid var(--border-strong);
       padding-bottom: 4px;
+      word-break: break-all;
     }
 
     .footer-socials {
@@ -1033,68 +1258,177 @@
     /* =========================================================================
        FULL-SCREEN LIGHTBOX MODAL
     ========================================================================= */
-    .lightbox-modal {
+    .project-gallery-modal {
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background-color: rgba(9, 9, 11, 0.97);
+      background-color: rgba(9, 9, 11, 0.98);
       display: none;
       flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .project-gallery-modal.active {
+      display: flex;
+    }
+
+    .pg-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: rgba(9, 9, 11, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      padding: 20px;
+      align-items: center;
+      gap: 12px;
     }
 
     @media (min-width: 768px) {
-      .lightbox-modal {
-        padding: 36px 48px;
+      .pg-topbar {
+        padding: 16px 40px;
       }
     }
 
-    .lightbox-modal.active {
+    .pg-switcher {
       display: flex;
-    }
-
-    .lb-top {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border-hairline);
-      padding-bottom: 16px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-ash);
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
     }
 
-    .lb-close-btn {
-      padding: 8px 14px;
-      border: 1px solid var(--border-strong);
+    .pg-switcher::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pg-switch-btn {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      padding: 7px 12px;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .pg-switch-btn:hover {
+      border-color: var(--border-strong);
       color: var(--text-bone);
     }
 
-    .lb-close-btn:hover {
+    .pg-switch-btn.active {
+      border-color: var(--text-bone);
+      background-color: var(--text-bone);
+      color: var(--bg-obsidian);
+      font-weight: 500;
+    }
+
+    .pg-close-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+      white-space: nowrap;
+    }
+
+    .pg-close-btn:hover {
       background-color: var(--text-bone);
       color: var(--bg-obsidian);
     }
 
-    .lb-center {
-      flex: 1;
+    .pg-subbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-hairline);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 0;
-      overflow: hidden;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .lb-frame {
+    @media (min-width: 900px) {
+      .pg-subbar {
+        padding: 18px 40px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .pg-project-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pg-project-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pg-project-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      letter-spacing: 0.025em;
+      line-height: 1;
+      color: var(--text-bone);
+    }
+
+    .pg-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pg-filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-ash);
+      background-color: var(--bg-charcoal);
+    }
+
+    .pg-filter-btn.active {
+      border-color: var(--text-bone);
+      color: var(--text-bone);
+      background-color: var(--bg-elevated);
+    }
+
+    .pg-stage-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+      max-width: 1180px;
       width: 100%;
-      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .pg-stage-wrap {
+        padding: 24px 40px;
+      }
+    }
+
+    .pg-stage {
+      width: 100%;
       aspect-ratio: 16 / 9;
+      max-height: 58vh;
       border: 1px solid var(--border-strong);
       background-color: var(--bg-charcoal);
       display: flex;
@@ -1104,84 +1438,188 @@
       overflow: hidden;
     }
 
-    .lb-frame iframe,
-    .lb-frame img {
+    .pg-stage iframe,
+    .pg-stage video,
+    .pg-stage img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       border: 0;
+      background-color: #050507;
     }
 
-    .lb-placeholder-content {
-      padding: 32px;
+    .pg-stage-placeholder {
+      padding: 28px;
       text-align: center;
-      max-width: 540px;
+      max-width: 580px;
     }
 
-    .lb-placeholder-content h3 {
+    .pg-stage-placeholder .slot-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .pg-stage-placeholder h3 {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
       letter-spacing: 0.03em;
+      line-height: 1;
       margin-bottom: 12px;
       color: var(--text-bone);
     }
 
-    .lb-placeholder-content p {
+    .pg-stage-placeholder p {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       line-height: 1.65;
       color: var(--text-ash);
     }
 
-    .lb-bottom {
+    .pg-caption-bar {
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      border-top: 1px solid var(--border-hairline);
-      padding-top: 18px;
+      gap: 12px;
     }
 
     @media (min-width: 768px) {
-      .lb-bottom {
+      .pg-caption-bar {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
       }
     }
 
-    .lb-caption-title {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      letter-spacing: 0.03em;
+    .pg-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pg-item-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pg-item-title {
+      font-size: 0.98rem;
+      font-weight: 500;
       color: var(--text-bone);
     }
 
-    .lb-caption-meta {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .lb-controls {
+    .pg-nav-btns {
       display: flex;
       gap: 10px;
+      flex-shrink: 0;
     }
 
-    .lb-controls button {
-      padding: 10px 18px;
+    .pg-nav-btns button {
+      padding: 10px 16px;
       border: 1px solid var(--border-strong);
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-bone);
+      background-color: var(--bg-charcoal);
     }
 
-    .lb-controls button:hover {
+    .pg-nav-btns button:hover {
       background-color: var(--text-bone);
       color: var(--bg-obsidian);
+    }
+
+    /* Horizontal Filmstrip Thumbnails */
+    .pg-filmstrip-wrap {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-charcoal);
+      padding: 14px 20px 20px;
+    }
+
+    @media (min-width: 768px) {
+      .pg-filmstrip-wrap {
+        padding: 16px 40px 22px;
+      }
+    }
+
+    .pg-filmstrip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .pg-thumb {
+      flex: 0 0 132px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-obsidian);
+      cursor: pointer;
+      opacity: 0.58;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      .pg-thumb {
+        flex: 0 0 156px;
+      }
+    }
+
+    .pg-thumb:hover,
+    .pg-thumb.active {
+      opacity: 1;
+      border-color: var(--text-bone);
+    }
+
+    .pg-thumb-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background-color: #111115;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pg-thumb-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pg-thumb-type-tag {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background-color: rgba(9, 9, 11, 0.9);
+      border: 1px solid var(--border-strong);
+      padding: 2px 5px;
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-bone);
+    }
+
+    .pg-thumb-caption {
+      padding: 7px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      color: var(--text-ash);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-top: 1px solid var(--border-hairline);
     }
 
     /* =========================================================================
@@ -1220,8 +1658,30 @@
         <a href="#education" class="nav-link" data-section="education">EDUCATION</a>
         <a href="#contact" class="nav-link" data-section="contact">CONTACT</a>
       </nav>
+      <button type="button" class="mobile-menu-trigger" id="openMobileMenuBtn" aria-label="Open Navigation Menu">
+        MENU [+]
+      </button>
     </div>
   </header>
+
+  <!-- Full-Screen Mobile Navigation Overlay -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-hairline); padding-bottom:14px;">
+      <span class="header-logo">ASEEM GUPTA</span>
+      <button type="button" class="mobile-menu-trigger" id="closeMobileMenuBtn">CLOSE [X]</button>
+    </div>
+    <nav class="mobile-drawer-links">
+      <a href="#about" class="mobile-nav-item"><span>01</span>ABOUT</a>
+      <a href="#expertise" class="mobile-nav-item"><span>02</span>EXPERTISE</a>
+      <a href="#experience" class="mobile-nav-item"><span>03</span>EXPERIENCE</a>
+      <a href="#work" class="mobile-nav-item"><span>04</span>SELECTED WORK</a>
+      <a href="#education" class="mobile-nav-item"><span>05</span>EDUCATION</a>
+      <a href="#contact" class="mobile-nav-item"><span>06</span>CONTACT</a>
+    </nav>
+    <div style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.14em; color:var(--text-muted); text-transform:uppercase;">
+      RICHMOND / VANCOUVER, BC &bull; MARKETING &amp; VISUAL PRODUCTION
+    </div>
+  </div>
 
   <!-- Pinned Right-Rail Social Links -->
   <aside class="pinned-rail" aria-label="Quick Links">
@@ -1236,7 +1696,13 @@
   ========================================================================= -->
   <main>
     <section id="hero" class="hero-section">
-      <div class="container">
+      <!-- Full-Bleed B&W Portrait Background -->
+      <div class="hero-bg-media" aria-hidden="true">
+        <img src="assets/aseem.webp" alt="Aseem Gupta — Monochrome Portrait" />
+        <div class="hero-bg-vignette"></div>
+      </div>
+
+      <div class="container hero-content-wrap">
         <div class="hero-meta-top reveal">
           <span>MARKETING GENERALIST &amp; VISUAL CONTENT PRODUCER</span>
           <span class="status-indicator">
@@ -1253,20 +1719,14 @@
               Three years running digital marketing, e-commerce growth, and in-house photo/video production end to end — from <strong>automotive events at Porsche Centre Richmond</strong> to <strong>scaling a traditional jewelry brand Canada-wide</strong>.
             </p>
             <div class="hero-cta-row">
-              <a href="#work" class="btn-mono solid">VIEW SELECTED WORK &rarr;</a>
+              <a href="#work" class="btn-mono solid">EXPLORE PROJECT GALLERIES &rarr;</a>
               <a href="#contact" class="btn-mono outline">GET IN TOUCH</a>
             </div>
           </div>
 
-          <!-- Hero Editorial Visual Slot -->
-          <div class="visual-plate reveal">
-            <div class="plate-media">
-              <img src="assets/aseem.webp" alt="Aseem Gupta" style="object-position: 50% 42%;" />
-            </div>
-            <div class="plate-caption">
-              <span>ASEEM GUPTA — MARKETING &amp; VISUAL PRODUCTION</span>
-              <span>RICHMOND / VANCOUVER, BC</span>
-            </div>
+          <div class="hero-portrait-tag reveal">
+            <div>IN-HOUSE STRATEGY &bull; PHOTOGRAPHY &bull; VIDEO</div>
+            <div style="color:var(--text-muted); margin-top:4px;">SCROLL TO INSPECT CASE ARCHIVES</div>
           </div>
         </div>
       </div>
@@ -1301,8 +1761,7 @@
 
           <!-- Right Staggered Photography Frames -->
           <div class="about-frames-stack reveal">
-            <!-- Frame 1 -->
-            <div class="visual-plate" onclick="openLightbox(3)" style="cursor:pointer;">
+            <div class="visual-plate" onclick="openProjectGallery(2, 0)" style="cursor:pointer;">
               <div class="plate-media">
                 <img src="assets/mw-bmw-x5.webp" alt="White BMW X5 shot for Motor World Autos inventory" style="object-position: 50% 62%;" />
               </div>
@@ -1312,9 +1771,8 @@
               </div>
             </div>
 
-            <!-- Frames 2 & 3 Side-by-Side -->
             <div class="about-sub-plates">
-              <div class="visual-plate" onclick="openLightbox(2)" style="cursor:pointer;">
+              <div class="visual-plate" onclick="openProjectGallery(1, 0)" style="cursor:pointer;">
                 <div class="plate-media square">
                   <img src="assets/product-chain.webp" alt="Gold chain worn with an off-shoulder top, shot for Bagga Jewels" style="object-position: 50% 0;" />
                 </div>
@@ -1323,7 +1781,7 @@
                 </div>
               </div>
 
-              <div class="visual-plate" onclick="openLightbox(5)" style="cursor:pointer;">
+              <div class="visual-plate" onclick="openProjectGallery(3, 2)" style="cursor:pointer;">
                 <div class="plate-media square">
                   <img src="assets/rapid-movers-cover.jpg" alt="Rapid Movers &amp; Freight website homepage" style="object-position: 0 50%;" />
                 </div>
@@ -1519,131 +1977,16 @@
       <div class="container">
         <div class="archive-header-bar reveal">
           <div>
-            <span class="section-eyebrow">04 // VISUAL ARCHIVE</span>
+            <span class="section-eyebrow">04 // MULTI-MEDIA CASE ARCHIVES</span>
             <h2 class="section-heading">SELECTED WORK</h2>
           </div>
-
-          <!-- Filter Tabs -->
-          <div class="filter-controls" role="tablist" aria-label="Filter Portfolio Work">
-            <button class="filter-tab active" data-filter="all">ALL [06]</button>
-            <button class="filter-tab" data-filter="video">VIDEO &amp; REELS [02]</button>
-            <button class="filter-tab" data-filter="photo">AUTOMOTIVE &amp; PRODUCT [02]</button>
-            <button class="filter-tab" data-filter="web">WEB &amp; IDENTITY [02]</button>
-          </div>
+          <p class="archive-subnote">
+            SELECT ANY PROJECT OR THUMBNAIL TO LAUNCH ITS DEDICATED PHOTO &amp; VIDEO GALLERY.
+          </p>
         </div>
 
-        <div class="work-grid" id="workGrid">
-          <!-- Work Item 01 -->
-          <article class="work-card reveal" data-category="video" onclick="openLightbox(0)">
-            <div class="work-thumb">
-              <div class="slot-canvas">
-                <span class="slot-badge">01 // VIDEO &amp; REELS</span>
-                <div class="slot-center-prompt">
-                  <span>SHADES OF STUTTGART</span>
-                  <small>EVENT RECAP FILM &bull; CLICK TO PREVIEW</small>
-                </div>
-                <span class="slot-badge">PORSCHE CENTRE RICHMOND</span>
-              </div>
-            </div>
-            <div class="work-body">
-              <div class="work-kicker">
-                <span>PORSCHE CENTRE RICHMOND</span>
-                <span>2025</span>
-              </div>
-              <h3 class="work-title">SHADES OF STUTTGART — EVENT FILM</h3>
-              <p class="work-summary">Full on-site cinematography and DaVinci Resolve edit capturing Porsche Centre Richmond's flagship enthusiast gathering.</p>
-            </div>
-          </article>
-
-          <!-- Work Item 02 -->
-          <article class="work-card reveal" data-category="video" onclick="openLightbox(1)">
-            <div class="work-thumb">
-              <div class="slot-canvas">
-                <span class="slot-badge">02 // VIDEO &amp; REELS</span>
-                <div class="slot-center-prompt">
-                  <span>TIRE PROMO REEL</span>
-                  <small>20+ TRACKED REDEMPTIONS &bull; CLICK TO PREVIEW</small>
-                </div>
-                <span class="slot-badge">SERVICE CAMPAIGN</span>
-              </div>
-            </div>
-            <div class="work-body">
-              <div class="work-kicker">
-                <span>PORSCHE SERVICE DEPT.</span>
-                <span>2025</span>
-              </div>
-              <h3 class="work-title">AUDIO-CODE TIRE PROMOTION REEL</h3>
-              <p class="work-summary">Short-form promotional reel featuring a spoken-only offer code that drove 20+ verified in-store customer redemptions.</p>
-            </div>
-          </article>
-
-          <!-- Work Item 03 -->
-          <article class="work-card reveal" data-category="photo" onclick="openLightbox(2)">
-            <div class="work-thumb">
-              <img src="assets/bagga-chain-portrait.jpg" alt="Model wearing a gold chain for Bagga Jewels" style="object-position: 50% 30%;" />
-            </div>
-            <div class="work-body">
-              <div class="work-kicker">
-                <span>BAGGA JEWELS</span>
-                <span>2021 – 2024</span>
-              </div>
-              <h3 class="work-title">FINE JEWELRY MACRO &amp; PRODUCT SUITE</h3>
-              <p class="work-summary">Studio product and macro photography supporting Bagga Jewels' expansion from local walk-ins to Canada-wide online orders.</p>
-            </div>
-          </article>
-
-          <!-- Work Item 04 -->
-          <article class="work-card reveal" data-category="photo" onclick="openLightbox(3)">
-            <div class="work-thumb">
-              <img src="assets/mw-ram.webp" alt="Black RAM 1500 shot for Motor World Autos" style="object-position: 50% 62%;" />
-            </div>
-            <div class="work-body">
-              <div class="work-kicker">
-                <span>MOTOR WORLD AUTOS</span>
-                <span>2021 – 2024</span>
-              </div>
-              <h3 class="work-title">DEALERSHIP INVENTORY &amp; LEAD-GEN SHOOTS</h3>
-              <p class="work-summary">High-volume vehicle shoot workflow (5–6 cars per shoot day) paired with Meta lead-generation ads cited by showroom buyers.</p>
-            </div>
-          </article>
-
-          <!-- Work Item 05 -->
-          <article class="work-card reveal" data-category="web" onclick="openLightbox(4)">
-            <div class="work-thumb">
-              <div class="slot-canvas">
-                <span class="slot-badge">05 // WEB &amp; IDENTITY</span>
-                <div class="slot-center-prompt">
-                  <span>CANWIDE MORTGAGES</span>
-                  <small>LOGO, BRAND GUIDELINES &amp; WEBSITE</small>
-                </div>
-                <span class="slot-badge">THE SCALING SPACE</span>
-              </div>
-            </div>
-            <div class="work-body">
-              <div class="work-kicker">
-                <span>CANWIDE MORTGAGES</span>
-                <span>2024</span>
-              </div>
-              <h3 class="work-title">BRAND IDENTITY &amp; WEB ARCHITECTURE</h3>
-              <p class="work-summary">Complete visual identity system, logo mark, brand book, and responsive web build delivered via The Scaling Space.</p>
-            </div>
-          </article>
-
-          <!-- Work Item 06 -->
-          <article class="work-card reveal" data-category="web" onclick="openLightbox(5)">
-            <div class="work-thumb">
-              <img src="assets/website-walkthrough-poster.webp" alt="Bagga Jewels Shopify storefront" />
-            </div>
-            <div class="work-body">
-              <div class="work-kicker">
-                <span>E-COMMERCE &amp; LOCAL SEARCH</span>
-                <span>2022 – 2024</span>
-              </div>
-              <h3 class="work-title">ZERO-TO-ONE STOREFRONTS &amp; GBP LAUNCHES</h3>
-              <p class="work-summary">Figma-designed Shopify storefronts and Google Business Profile launches generating sustained organic leads across BC and NZ.</p>
-            </div>
-          </article>
-        </div>
+        <!-- Dynamically Rendered Project Cards with Mini Preview Strips -->
+        <div class="projects-showcase-grid" id="projectsShowcaseGrid"></div>
       </div>
     </section>
 
@@ -1708,167 +2051,494 @@
   </footer>
 
   <!-- =========================================================================
-       FULL-SCREEN LIGHTBOX MODAL (SUPPORTS IMAGES & VIDEO EMBEDS)
+       DEDICATED PER-PROJECT MULTI-MEDIA GALLERY MODAL
   ========================================================================= -->
-  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
-    <div class="lb-top">
-      <span id="lbCounter">PLATE 01 / 06 — VIDEO &amp; REELS</span>
-      <button type="button" class="lb-close-btn" onclick="closeLightbox()">CLOSE [ESC]</button>
+  <div class="project-gallery-modal" id="projectGalleryModal" role="dialog" aria-modal="true" aria-labelledby="pgProjectName">
+    <!-- Top Bar: Project Switcher + Close -->
+    <div class="pg-topbar">
+      <div class="pg-switcher" id="pgSwitcher" role="tablist" aria-label="Switch Project Gallery"></div>
+      <button type="button" class="pg-close-btn" onclick="closeProjectGallery()">CLOSE GALLERY [ESC]</button>
     </div>
 
-    <div class="lb-center">
-      <div class="lb-frame" id="lbMediaContainer">
-        <!-- Dynamically populated by JS -->
+    <!-- Sub-bar: Active Project Title + Media Filter Tabs (ALL / VIDEOS / PHOTOS) -->
+    <div class="pg-subbar">
+      <div class="pg-project-heading">
+        <span class="pg-project-meta" id="pgProjectMeta">PROJECT 01 // 2025 – PRESENT • RICHMOND, BC</span>
+        <h2 class="pg-project-name" id="pgProjectName">PORSCHE CENTRE RICHMOND</h2>
+      </div>
+      <div class="pg-filter-group" id="pgFilterGroup"></div>
+    </div>
+
+    <!-- Main Viewer Stage -->
+    <div class="pg-stage-wrap">
+      <div class="pg-stage" id="pgStage"></div>
+
+      <div class="pg-caption-bar">
+        <div class="pg-item-info">
+          <span class="pg-item-meta" id="pgItemMeta">ITEM 01 / 05 &bull; VIDEO REEL</span>
+          <div class="pg-item-title" id="pgItemTitle">Shades of Stuttgart — Event Recap Film</div>
+        </div>
+        <div class="pg-nav-btns">
+          <button type="button" onclick="stepGalleryItem(-1)">&larr; PREV ASSET</button>
+          <button type="button" onclick="stepGalleryItem(1)">NEXT ASSET &rarr;</button>
+        </div>
       </div>
     </div>
 
-    <div class="lb-bottom">
-      <div>
-        <div class="lb-caption-meta" id="lbClient">PORSCHE CENTRE RICHMOND &bull; 2025</div>
-        <div class="lb-caption-title" id="lbTitle">SHADES OF STUTTGART — EVENT FILM</div>
-      </div>
-      <div class="lb-controls">
-        <button type="button" onclick="navigateLightbox(-1)">&larr; PREV</button>
-        <button type="button" onclick="navigateLightbox(1)">NEXT &rarr;</button>
-      </div>
+    <!-- Bottom Horizontal Filmstrip -->
+    <div class="pg-filmstrip-wrap">
+      <div class="pg-filmstrip" id="pgFilmstrip"></div>
     </div>
   </div>
 
   <!-- =========================================================================
-       VANILLA JAVASCRIPT: SCROLL NAV, REVEAL, FILTER & LIGHTBOX
+       VANILLA JAVASCRIPT: PER-PROJECT DATA, GALLERY ENGINE, NAV & REVEAL
   ========================================================================= -->
   <script>
-    // 1. Portfolio Media Items Array (Swap 'mediaType' to 'image' or 'video' and add your real URLs anytime)
-    const portfolioItems = [
+    /**
+     * =========================================================================
+     * PROJECTS_DATA — ADD YOUR PHOTOS & VIDEOS HERE
+     * =========================================================================
+     * Each project has an `items` array containing any mix of photos & videos:
+     *   - type: 'image'   -> set `src: 'images/your-photo.jpg'`
+     *   - type: 'youtube' -> set `src: 'https://www.youtube.com/embed/VIDEO_ID'` and optional `poster: 'images/thumb.jpg'`
+     *   - type: 'mp4'     -> set `src: 'videos/your-reel.mp4'` and optional `poster: 'images/thumb.jpg'`
+     *
+     * Leave `src: ''` while testing to display clean monochrome technical slots.
+     */
+    const PROJECTS_DATA = [
       {
-        indexLabel: 'PLATE 01 / 06 — VIDEO & REELS',
-        client: 'PORSCHE CENTRE RICHMOND • 2025',
-        title: 'SHADES OF STUTTGART — EVENT FILM',
-        mediaType: 'placeholder', // Change to 'video' and set embedUrl: 'https://www.youtube.com/embed/YOUR_ID'
-        embedUrl: '',
-        imageUrl: '',
-        placeholderNote: 'VIDEO SLOT READY — PASTE YOUR UNLISTED YOUTUBE OR VIMEO EMBED URL IN portfolioItems[0].embedUrl TO PLAY HERE.'
+        id: 'porsche',
+        number: '01',
+        client: 'PORSCHE CENTRE RICHMOND',
+        role: 'MEDIA & CONTENT PRODUCTION',
+        period: '2025 – PRESENT',
+        location: 'RICHMOND, BC',
+        summary: 'In-house event cinematography, vehicle photography, and promotional reels—including a service tire campaign where an audio-only offer code generated 20+ tracked in-store customer redemptions.',
+        coverImage: '', // Optional: e.g. 'images/porsche-cover.jpg'
+        items: [
+          {
+            type: 'youtube',
+            src: '', // e.g. 'https://www.youtube.com/embed/YOUR_VIDEO_ID'
+            poster: '',
+            title: 'Shades of Stuttgart — Flagship Event Recap',
+            caption: 'Full event coverage capturing enthusiast builds, showroom atmosphere, and owner interviews.',
+            meta: 'VIDEO FILM • DAVINCI RESOLVE • AUG 2025'
+          },
+          {
+            type: 'mp4',
+            src: '', // e.g. 'videos/porsche-tire-promo.mp4'
+            poster: '',
+            title: 'Service Tire Campaign Reel (20+ Tracked Redemptions)',
+            caption: 'Promotional reel featuring a spoken-only offer code verified by the marketing manager.',
+            meta: 'PROMO REEL • 20+ IN-STORE REDEMPTIONS'
+          },
+          {
+            type: 'image',
+            src: '', // e.g. 'images/porsche-stills-01.jpg'
+            title: 'GT & Coupe Showroom Inventory Stills',
+            caption: 'Detail and exterior photography produced in-house for dealership digital channels.',
+            meta: 'AUTOMOTIVE PHOTOGRAPHY • HIGH-RES STILL'
+          },
+          {
+            type: 'image',
+            src: '', // e.g. 'images/porsche-event-02.jpg'
+            title: 'Dealership Community & Track Gathering Coverage',
+            caption: 'Editorial event stills shot on-site at Porsche Centre Richmond.',
+            meta: 'EVENT PHOTOGRAPHY • PORSCHE CENTRE RICHMOND'
+          },
+          {
+            type: 'youtube',
+            src: '',
+            poster: '',
+            title: 'Service & Seasonal Maintenance Walkaround Cut',
+            caption: 'Produced in collaboration with service advisors to drive seasonal bay bookings.',
+            meta: 'PROMOTIONAL VIDEO • SERVICE DEPT.'
+          }
+        ]
       },
       {
-        indexLabel: 'PLATE 02 / 06 — VIDEO & REELS',
-        client: 'PORSCHE SERVICE DEPT. • 2025',
-        title: 'AUDIO-CODE TIRE PROMOTION REEL (20+ REDEMPTIONS)',
-        mediaType: 'placeholder',
-        embedUrl: '',
-        imageUrl: '',
-        placeholderNote: 'REEL SLOT READY — PASTE YOUR TIRE PROMO VIDEO EMBED OR MP4 LINK IN portfolioItems[1] TO PLAY HERE.'
+        id: 'bagga-jewels',
+        number: '02',
+        client: 'BAGGA JEWELS',
+        role: 'E-COMMERCE LAUNCH & MACRO VISUALS',
+        period: '2021 – 2024',
+        location: 'LOWER MAINLAND, BC',
+        summary: 'Took a traditional Indian gold and silver jeweler from in-store-only foot traffic to shipping orders Canada-wide within six months—designing the Figma storefront, directing Shopify development, and shooting all macro visuals.',
+        coverImage: 'assets/bagga-chain-portrait.jpg',
+        items: [
+          {
+            type: 'image',
+            src: 'assets/product-chain.webp',
+            title: '22K Bridal Gold Necklace — Macro Studio Study',
+            caption: 'Controlled specular lighting engineered to preserve filigree and gemstone detail.',
+            meta: 'MACRO PHOTOGRAPHY • STUDIO LIGHTING'
+          },
+          {
+            type: 'image',
+            src: 'assets/bagga-chain-portrait.jpg',
+            title: 'Sterling Silver & Heritage Collection Catalog',
+            caption: 'Consistent e-commerce product angles built for rapid Shopify SKU onboarding.',
+            meta: 'PRODUCT PHOTOGRAPHY • E-COMMERCE'
+          },
+          {
+            type: 'mp4',
+            src: 'assets/reel-earrings.mp4',
+            poster: 'assets/reel-earrings-poster.webp',
+            title: 'Festive Bridal Showcase — Short-Form Reel',
+            caption: 'Close-up motion showcase produced to drive nationwide online inquiries.',
+            meta: 'SHORT-FORM VIDEO • INSTAGRAM / FACEBOOK'
+          },
+          {
+            type: 'mp4',
+            src: 'assets/website-walkthrough.mp4',
+            poster: 'assets/website-walkthrough-poster.webp',
+            title: 'Figma-to-Shopify Storefront Architecture',
+            caption: 'Designed end-to-end UX in Figma and directed developer launch for Canada-wide shipping.',
+            meta: 'WEB UI DESIGN • 0 TO CANADA-WIDE IN 6 MOS'
+          }
+        ]
       },
       {
-        indexLabel: 'PLATE 03 / 06 — AUTOMOTIVE & PRODUCT',
-        client: 'BAGGA JEWELS • 2021 – 2024',
-        title: 'FINE JEWELRY MACRO & PRODUCT PHOTOGRAPHY',
-        mediaType: 'image',
-        embedUrl: '',
-        imageUrl: 'assets/bagga-chain-portrait.jpg',
-        placeholderNote: 'PHOTO SLOT READY — ADD YOUR HIGH-RES BAGGA JEWELS MACRO PRODUCT STILL PATH IN portfolioItems[2].imageUrl.'
+        id: 'motor-world',
+        number: '03',
+        client: 'MOTOR WORLD AUTOS',
+        role: 'IN-HOUSE DIGITAL MARKETING & META ADS',
+        period: '2021 – 2024',
+        location: 'LOWER MAINLAND, BC',
+        summary: 'Built the dealership’s first digital presence, executed high-volume vehicle shoots (5–6 cars per shoot day at ~20 photos + 1 video each), and ran Meta lead-gen campaigns regularly cited by walk-in buyers.',
+        coverImage: 'assets/mw-bmw-x5.webp',
+        items: [
+          {
+            type: 'image',
+            src: 'assets/mw-bmw-x5.webp',
+            title: 'Dealership Lot & Financing Inventory Set',
+            caption: 'Standardized 20-photo exterior/interior capture system per vehicle.',
+            meta: 'INVENTORY PHOTOGRAPHY • 5–6 VEHICLES / DAY'
+          },
+          {
+            type: 'mp4',
+            src: 'assets/ram-reel.mp4',
+            poster: 'assets/mw-ram.webp',
+            title: 'Vehicle Walkaround & Financing Lead-Gen Ad',
+            caption: 'Direct-response Meta video ad creative cited by walk-in showroom buyers.',
+            meta: 'META LEAD-GEN VIDEO • PAID SOCIAL'
+          },
+          {
+            type: 'image',
+            src: '', // e.g. 'images/motorworld-interior.jpg'
+            title: 'Cockpit & Trim Detail Photography',
+            caption: 'High-clarity interior stills formatted for web listings and Meta carousel ads.',
+            meta: 'AUTOMOTIVE STILLS • DETAIL SERIES'
+          },
+          {
+            type: 'image',
+            src: '', // e.g. 'images/motorworld-web.jpg'
+            title: 'Dealership Web Presence & Lead Capture UI',
+            caption: 'Designed in Figma and launched on Shopify/web to convert financing traffic.',
+            meta: 'WEB DESIGN • LEAD GENERATION'
+          }
+        ]
       },
       {
-        indexLabel: 'PLATE 04 / 06 — AUTOMOTIVE & PRODUCT',
-        client: 'MOTOR WORLD AUTOS • 2021 – 2024',
-        title: 'DEALERSHIP INVENTORY & META LEAD-GEN SHOOTS',
-        mediaType: 'mp4',
-        embedUrl: 'assets/ram-reel.mp4',
-        imageUrl: '',
-        placeholderNote: 'PHOTO / VIDEO SLOT READY — ADD YOUR VEHICLE SHOOT STILLS OR META AD CREATIVE IN portfolioItems[3].'
-      },
-      {
-        indexLabel: 'PLATE 05 / 06 — WEB & IDENTITY',
-        client: 'CANWIDE MORTGAGES • 2024',
-        title: 'BRAND IDENTITY, LOGO & WEB ARCHITECTURE',
-        mediaType: 'placeholder',
-        embedUrl: '',
-        imageUrl: '',
-        placeholderNote: 'GRAPHIC / UI SLOT READY — ADD YOUR CANWIDE MORTGAGES LOGO BOARD OR WEBSITE SCREENSHOT IN portfolioItems[4].'
-      },
-      {
-        indexLabel: 'PLATE 06 / 06 — WEB & IDENTITY',
-        client: 'E-COMMERCE & LOCAL LAUNCHES • 2022 – 2024',
-        title: 'BAGGA JEWELS SHOPIFY & CLIENT WEB LAUNCHES',
-        mediaType: 'mp4',
-        embedUrl: 'assets/website-walkthrough.mp4',
-        imageUrl: '',
-        placeholderNote: 'UI SHOWCASE SLOT READY — ADD SCREENSHOTS OF BAGGA JEWELS SHOPIFY, RAPID MOVERS, OR YOUR MEDI COACH IN portfolioItems[5].'
+        id: 'scaling-space',
+        number: '04',
+        client: 'THE SCALING SPACE & LAUNCHES',
+        role: 'BRAND IDENTITY, WEB & LOCAL SEARCH',
+        period: '2022 – PRESENT',
+        location: 'VANCOUVER, BC & AUCKLAND, NZ',
+        summary: 'Full go-to-market launch packages—identity systems, websites, Google Business Profiles, and print/media assets—for Canwide Mortgages, Your Medi Coach, and Rapid Movers & Freight.',
+        coverImage: 'assets/rapid-movers-cover.jpg',
+        items: [
+          {
+            type: 'image',
+            src: '', // e.g. 'images/canwide-brand-board.jpg'
+            title: 'Canwide Mortgages — Logo & Brand Guidelines',
+            caption: 'Complete visual identity system, typography rules, and brand collateral.',
+            meta: 'BRAND IDENTITY • THE SCALING SPACE'
+          },
+          {
+            type: 'image',
+            src: '', // e.g. 'images/canwide-web.jpg'
+            title: 'Canwide Mortgages — Responsive Web Build',
+            caption: 'Scoped, designed, and launched with specialist development support.',
+            meta: 'WEB ARCHITECTURE • VANCOUVER, BC'
+          },
+          {
+            type: 'image',
+            src: 'assets/rapid-movers-cover.jpg',
+            title: 'Rapid Movers & Freight — Identity, Web & Local SEO',
+            caption: 'Auckland, NZ launch—still live and generating inbound enquiries 4 years post-launch.',
+            meta: 'FULL LAUNCH • WEB + GOOGLE BUSINESS PROFILE'
+          },
+          {
+            type: 'image',
+            src: 'assets/your-medi-coach-cover.jpg',
+            title: 'Your Medi Coach — Private Practice Launch',
+            caption: 'Identity, print materials, website, Google Business Profile, and Facebook Business setup.',
+            meta: 'BRAND + PRINT + WEB • VANCOUVER, BC'
+          }
+        ]
       }
     ];
 
-    let activeLightboxIndex = 0;
+    // =========================================================================
+    // RENDER PROJECT SHOWCASE CARDS WITH MINI PREVIEW STRIPS
+    // =========================================================================
+    function renderProjectCards() {
+      const grid = document.getElementById('projectsShowcaseGrid');
+      if (!grid) return;
 
-    function renderLightbox() {
-      const item = portfolioItems[activeLightboxIndex];
-      document.getElementById('lbCounter').textContent = item.indexLabel;
-      document.getElementById('lbClient').textContent = item.client;
-      document.getElementById('lbTitle').textContent = item.title;
+      grid.innerHTML = PROJECTS_DATA.map((proj, pIdx) => {
+        const videoCount = proj.items.filter(i => i.type === 'youtube' || i.type === 'mp4').length;
+        const photoCount = proj.items.filter(i => i.type === 'image').length;
+        const badgeText = `${String(proj.items.length).padStart(2, '0')} ITEMS // ${photoCount} PHOTO${photoCount !== 1 ? 'S' : ''} & ${videoCount} VIDEO${videoCount !== 1 ? 'S' : ''}`;
 
-      const container = document.getElementById('lbMediaContainer');
-      if (item.mediaType === 'video' && item.embedUrl) {
-        container.innerHTML = `<iframe src="${item.embedUrl}" title="${item.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-      } else if (item.mediaType === 'mp4' && item.embedUrl) {
-        container.innerHTML = `<video src="${item.embedUrl}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;"></video>`;
-      } else if (item.mediaType === 'image' && item.imageUrl) {
-        container.innerHTML = `<img src="${item.imageUrl}" alt="${item.title}" />`;
-      } else {
-        container.innerHTML = `
-          <div class="lb-placeholder-content">
-            <h3>${item.title}</h3>
-            <p>${item.placeholderNote}</p>
-          </div>
+        const coverHtml = proj.coverImage
+          ? `<img src="${proj.coverImage}" alt="${proj.client}" />`
+          : `<div class="slot-canvas">
+               <span class="slot-badge">PROJECT ${proj.number} // COVER PLATE</span>
+               <div class="slot-center-prompt">
+                 <span>${proj.client}</span>
+                 <small>${badgeText} &bull; CLICK TO EXPLORE</small>
+               </div>
+               <span class="slot-badge">${proj.location}</span>
+             </div>`;
+
+        const miniThumbsHtml = proj.items.slice(0, 4).map((item, iIdx) => {
+          const isVideo = item.type === 'youtube' || item.type === 'mp4';
+          const thumbSrc = item.type === 'image' ? item.src : item.poster;
+
+          return `
+            <div class="mini-thumb" onclick="event.stopPropagation(); openProjectGallery(${pIdx}, ${iIdx});" title="${item.title}">
+              ${thumbSrc
+                ? `<img src="${thumbSrc}" alt="${item.title}" />`
+                : `<div class="mini-thumb-fallback">
+                     <span class="mini-thumb-type">${isVideo ? 'VIDEO' : 'PHOTO'} 0${iIdx + 1}</span>
+                   </div>`
+              }
+              ${isVideo ? `<span class="mini-play-badge">&#9654; PLAY</span>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="project-card reveal">
+            <div class="project-cover" onclick="openProjectGallery(${pIdx}, 0)">
+              <span class="media-count-pill">${badgeText}</span>
+              ${coverHtml}
+            </div>
+
+            <div class="project-body">
+              <div class="project-kicker">
+                <span>PROJECT ${proj.number} &bull; ${proj.role}</span>
+                <span>${proj.period}</span>
+              </div>
+              <h3 class="project-title">${proj.client}</h3>
+              <p class="project-summary">${proj.summary}</p>
+
+              <div>
+                <span class="mini-strip-label">PROJECT ARCHIVE PREVIEW (CLICK ANY ASSET):</span>
+                <div class="mini-strip">
+                  ${miniThumbsHtml}
+                </div>
+              </div>
+
+              <div class="project-card-footer">
+                <button type="button" class="explore-project-btn" onclick="openProjectGallery(${pIdx}, 0)">
+                  <span>EXPLORE PROJECT GALLERY (${proj.items.length} ASSETS)</span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
         `;
-      }
+      }).join('');
     }
 
-    function openLightbox(index) {
-      activeLightboxIndex = index;
-      renderLightbox();
-      document.getElementById('lightboxModal').classList.add('active');
+    // =========================================================================
+    // PER-PROJECT MULTI-MEDIA GALLERY MODAL ENGINE
+    // =========================================================================
+    let activeProjectIdx = 0;
+    let activeMediaFilter = 'all'; // 'all' | 'video' | 'image'
+    let activeFilteredIndex = 0;
+
+    function getFilteredProjectItems() {
+      const project = PROJECTS_DATA[activeProjectIdx];
+      if (activeMediaFilter === 'video') {
+        return project.items.filter(item => item.type === 'youtube' || item.type === 'mp4');
+      }
+      if (activeMediaFilter === 'image') {
+        return project.items.filter(item => item.type === 'image');
+      }
+      return project.items;
+    }
+
+    function openProjectGallery(projectIndex, rawItemIndex = 0) {
+      activeProjectIdx = projectIndex;
+      activeMediaFilter = 'all';
+      activeFilteredIndex = Math.max(0, Math.min(rawItemIndex, PROJECTS_DATA[projectIndex].items.length - 1));
+
+      renderGalleryModal();
+      const modal = document.getElementById('projectGalleryModal');
+      modal.classList.add('active');
       document.body.style.overflow = 'hidden';
     }
 
-    function closeLightbox() {
-      document.getElementById('lightboxModal').classList.remove('active');
-      document.getElementById('lbMediaContainer').innerHTML = '';
+    function closeProjectGallery() {
+      const modal = document.getElementById('projectGalleryModal');
+      modal.classList.remove('active');
+      // Stop any playing video iframe or HTML5 video
+      document.getElementById('pgStage').innerHTML = '';
       document.body.style.overflow = '';
     }
 
-    function navigateLightbox(step) {
-      activeLightboxIndex = (activeLightboxIndex + step + portfolioItems.length) % portfolioItems.length;
-      renderLightbox();
+    function switchGalleryProject(projectIndex) {
+      activeProjectIdx = projectIndex;
+      activeMediaFilter = 'all';
+      activeFilteredIndex = 0;
+      renderGalleryModal();
     }
 
-    // Keyboard navigation for Lightbox
+    function setGalleryMediaFilter(filterType) {
+      activeMediaFilter = filterType;
+      activeFilteredIndex = 0;
+      renderGalleryModal();
+    }
+
+    function selectGalleryItem(filteredIdx) {
+      activeFilteredIndex = filteredIdx;
+      renderGalleryModal();
+    }
+
+    function stepGalleryItem(delta) {
+      const items = getFilteredProjectItems();
+      if (!items.length) return;
+      activeFilteredIndex = (activeFilteredIndex + delta + items.length) % items.length;
+      renderGalleryModal();
+    }
+
+    function renderGalleryModal() {
+      const project = PROJECTS_DATA[activeProjectIdx];
+      const filteredItems = getFilteredProjectItems();
+      const currentItem = filteredItems[activeFilteredIndex] || project.items[0];
+
+      // 1. Render Top Project Switcher Bar
+      const switcherEl = document.getElementById('pgSwitcher');
+      switcherEl.innerHTML = PROJECTS_DATA.map((p, idx) => `
+        <button type="button"
+          class="pg-switch-btn ${idx === activeProjectIdx ? 'active' : ''}"
+          onclick="switchGalleryProject(${idx})">
+          ${p.number} // ${p.client}
+        </button>
+      `).join('');
+
+      // 2. Render Project Title & Metadata
+      document.getElementById('pgProjectMeta').textContent =
+        `PROJECT ${project.number} // ${project.period} • ${project.location}`;
+      document.getElementById('pgProjectName').textContent = project.client;
+
+      // 3. Render Media Type Filter Tabs
+      const totalCount = project.items.length;
+      const vidCount = project.items.filter(i => i.type === 'youtube' || i.type === 'mp4').length;
+      const imgCount = project.items.filter(i => i.type === 'image').length;
+
+      document.getElementById('pgFilterGroup').innerHTML = `
+        <button type="button" class="pg-filter-btn ${activeMediaFilter === 'all' ? 'active' : ''}" onclick="setGalleryMediaFilter('all')">
+          ALL [${totalCount}]
+        </button>
+        <button type="button" class="pg-filter-btn ${activeMediaFilter === 'video' ? 'active' : ''}" onclick="setGalleryMediaFilter('video')">
+          VIDEOS / REELS [${vidCount}]
+        </button>
+        <button type="button" class="pg-filter-btn ${activeMediaFilter === 'image' ? 'active' : ''}" onclick="setGalleryMediaFilter('image')">
+          PHOTOS / STILLS [${imgCount}]
+        </button>
+      `;
+
+      // 4. Render Main Stage Media
+      const stageEl = document.getElementById('pgStage');
+      if (!currentItem) {
+        stageEl.innerHTML = `<div class="pg-stage-placeholder"><h3>NO ASSETS IN THIS FILTER</h3></div>`;
+      } else if (currentItem.type === 'youtube' && currentItem.src) {
+        stageEl.innerHTML = `<iframe src="${currentItem.src}" title="${currentItem.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (currentItem.type === 'mp4' && currentItem.src) {
+        stageEl.innerHTML = `<video src="${currentItem.src}" ${currentItem.poster ? `poster="${currentItem.poster}"` : ''} controls playsinline></video>`;
+      } else if (currentItem.type === 'image' && currentItem.src) {
+        stageEl.innerHTML = `<img src="${currentItem.src}" alt="${currentItem.title}" />`;
+      } else {
+        const typeLabel = currentItem.type === 'image' ? 'PHOTO / GRAPHIC SLOT' : 'VIDEO / REEL SLOT';
+        const instruction = currentItem.type === 'image'
+          ? `Add your image file path to PROJECTS_DATA[${activeProjectIdx}].items[${activeFilteredIndex}].src`
+          : `Add your YouTube embed URL or .mp4 path to PROJECTS_DATA[${activeProjectIdx}].items[${activeFilteredIndex}].src`;
+
+        stageEl.innerHTML = `
+          <div class="pg-stage-placeholder">
+            <span class="slot-tag">${project.client} &bull; ${typeLabel}</span>
+            <h3>${currentItem.title}</h3>
+            <p>${currentItem.caption}<br/><br/><strong style="color:var(--text-bone);">${instruction}</strong></p>
+          </div>
+        `;
+      }
+
+      // 5. Render Caption & Counter
+      if (currentItem) {
+        document.getElementById('pgItemMeta').textContent =
+          `ASSET ${String(activeFilteredIndex + 1).padStart(2, '0')} OF ${String(filteredItems.length).padStart(2, '0')} • ${currentItem.meta}`;
+        document.getElementById('pgItemTitle').textContent = `${currentItem.title} — ${currentItem.caption}`;
+      }
+
+      // 6. Render Horizontal Filmstrip
+      const filmstripEl = document.getElementById('pgFilmstrip');
+      filmstripEl.innerHTML = filteredItems.map((item, idx) => {
+        const isVid = item.type === 'youtube' || item.type === 'mp4';
+        const previewSrc = item.type === 'image' ? item.src : item.poster;
+
+        return `
+          <div class="pg-thumb ${idx === activeFilteredIndex ? 'active' : ''}" onclick="selectGalleryItem(${idx})">
+            <div class="pg-thumb-media">
+              <span class="pg-thumb-type-tag">${isVid ? '&#9654; VIDEO' : 'STILL'}</span>
+              ${previewSrc
+                ? `<img src="${previewSrc}" alt="${item.title}" />`
+                : `<span style="font-family:var(--font-mono); font-size:0.62rem; color:var(--text-muted);">0${idx + 1}</span>`
+              }
+            </div>
+            <div class="pg-thumb-caption">${item.title}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Keyboard Controls for Project Gallery Modal
     document.addEventListener('keydown', (e) => {
-      const modal = document.getElementById('lightboxModal');
+      const modal = document.getElementById('projectGalleryModal');
       if (!modal.classList.contains('active')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') navigateLightbox(1);
-      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      if (e.key === 'Escape') closeProjectGallery();
+      if (e.key === 'ArrowRight') stepGalleryItem(1);
+      if (e.key === 'ArrowLeft') stepGalleryItem(-1);
     });
 
-    // 2. Interactive Filter Tabs for Selected Work
-    const filterTabs = document.querySelectorAll('.filter-tab');
-    const workCards = document.querySelectorAll('.work-card');
-
-    filterTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        filterTabs.forEach((t) => t.classList.remove('active'));
-        tab.classList.add('active');
-        const category = tab.getAttribute('data-filter');
-
-        workCards.forEach((card) => {
-          if (category === 'all' || card.getAttribute('data-category') === category) {
-            card.classList.remove('is-hidden');
-          } else {
-            card.classList.add('is-hidden');
-          }
-        });
+    // =========================================================================
+    // MOBILE DRAWER NAVIGATION
+    // =========================================================================
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    document.getElementById('openMobileMenuBtn').addEventListener('click', () => {
+      mobileDrawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    document.getElementById('closeMobileMenuBtn').addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+    document.querySelectorAll('.mobile-nav-item').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        document.body.style.overflow = '';
       });
     });
 
-    // 3. Scroll-Aware Header Hide/Show & Active Section Tracking
+    // =========================================================================
+    // SCROLL-AWARE HEADER HIDE/SHOW & ACTIVE SECTION TRACKING
+    // =========================================================================
     let lastScrollY = window.scrollY;
     const header = document.getElementById('siteHeader');
     const sections = document.querySelectorAll('main section[id], footer[id]');
@@ -1877,7 +2547,6 @@
     window.addEventListener('scroll', () => {
       const currentScrollY = window.scrollY;
 
-      // Hide header when scrolling down past 140px; reveal on upward scroll
       if (currentScrollY > 140 && currentScrollY > lastScrollY) {
         header.classList.add('nav-hidden');
       } else {
@@ -1885,7 +2554,6 @@
       }
       lastScrollY = currentScrollY;
 
-      // Active section tracking
       let currentSectionId = '';
       sections.forEach((sec) => {
         const top = sec.offsetTop - 160;
@@ -1902,7 +2570,11 @@
       });
     }, { passive: true });
 
-    // 4. Staggered Scroll-Reveal IntersectionObserver
+    // =========================================================================
+    // INITIALIZE CARDS & STAGGERED SCROLL REVEAL
+    // =========================================================================
+    renderProjectCards();
+
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -1914,7 +2586,9 @@
 
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-    // 5. iFrame-Safe Email Copy Utility
+    // =========================================================================
+    // IFRAME-SAFE EMAIL COPY UTILITY
+    // =========================================================================
     function copyEmail() {
       const email = document.getElementById('emailText').textContent.trim();
       const tempInput = document.createElement('textarea');
