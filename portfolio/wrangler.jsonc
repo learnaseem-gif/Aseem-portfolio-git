@@ -1,7 +1,11 @@
-// Aseem's personal portfolio: its own Cloudflare project, separate from
-// thescalingspace.ca. Static files only, no worker script.
+// Aseem's personal portfolio: its own Cloudflare Worker, separate from
+// thescalingspace.ca. Deploy from this folder: npx wrangler deploy
 {
   "name": "aseem-gupta-portfolio",
   "compatibility_date": "2026-07-14",
-  "assets": { "directory": "." }
+  "main": "worker.js",
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html"] },
+    { "type": "Data", "globs": ["**/*.webp", "**/*.jpg"] }
+  ]
 }
